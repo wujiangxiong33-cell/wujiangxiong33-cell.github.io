@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla 授权回调</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:2rem auto;max-width:640px;padding:0 1rem;color:#222}
+code{display:block;word-break:break-all;background:#f4f4f4;border:1px solid #ddd;border-radius:8px;padding:1rem;font-size:1rem;margin:1rem 0}
+button{font-size:1rem;padding:.6rem 1.2rem;border-radius:8px;border:1px solid #888;background:#fff;cursor:pointer}
+.err{color:#b00020}
+</style>
+</head>
+<body>
+<h1>Tesla 授权回调</h1>
+<div id="box">正在读取授权结果…</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var code=p.get('code'), err=p.get('error'), desc=p.get('error_description');
+  var box=document.getElementById('box');
+  if(code){
+    box.innerHTML='<p>授权成功。把下面这串授权码复制后发给 Muse 即可（授权码短时有效，请尽快发送）：</p><code id="c"></code><button id="b">复制授权码</button>';
+    document.getElementById('c').textContent=code;
+    document.getElementById('b').onclick=function(){
+      navigator.clipboard.writeText(code).then(function(){document.getElementById('b').textContent='已复制';});
+    };
+  }else if(err){
+    box.innerHTML='<p class="err">授权未完成：'+err+(desc?('（'+desc+'）'):'')+'</p><p>把这条信息告诉 Muse 即可。</p>';
+  }else{
+    box.innerHTML='<p>没有检测到授权码参数。如果你是刚在 Tesla 页面点了同意，请稍等页面跳转完成；否则把当前页面截图发给 Muse。</p>';
+  }
+})();
+</script>
+</body>
+</html>
